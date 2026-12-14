@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10100f">
+<title>NOIRÉ — Maison Horlogère</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#10100f;--panel:#181816;--panel2:#20201d;--gold:#c9a96e;--gold2:#ead5a7;--cream:#f4efe5;--muted:#aaa69d;--line:rgba(201,169,110,.2);--serif:'Playfair Display',Georgia,serif;--sans:'Cairo',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans)}button,input,select,textarea{font:inherit}button{cursor:pointer}.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+header{position:sticky;top:0;z-index:20;background:rgba(16,16,15,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{max-width:1280px;margin:auto;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}.brandmark{width:39px;height:39px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:25px var(--serif);transform:rotate(45deg)}.brandmark span{transform:rotate(-45deg)}.brandname{font:23px var(--serif);letter-spacing:4px}.brandname small{display:block;font:8px var(--sans);letter-spacing:3px;color:var(--gold);text-align:center;margin-top:2px}
+nav{display:flex;gap:28px}nav a{color:#d5d0c7;text-decoration:none;font-size:13px;transition:.2s}nav a:hover{color:var(--gold)}.actions{display:flex;gap:9px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:50%;position:relative}.iconbtn:hover{border-color:var(--gold);color:var(--gold)}.badge{position:absolute;top:-5px;left:-4px;background:var(--gold);color:#171510;border-radius:50%;font-size:10px;min-width:17px;height:17px;display:grid;place-items:center}
+.hero{min-height:650px;display:grid;grid-template-columns:1fr 1fr;max-width:1440px;margin:auto;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#29251e 0,transparent 42%),linear-gradient(110deg,#10100f 40%,#171510 100%)}
+.hero-copy{padding:110px 11% 90px 7%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;z-index:2}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:700}.hero h1{font:clamp(48px,6vw,83px)/1.12 var(--serif);font-weight:500;margin:24px 0 18px;direction:ltr;text-align:right}.hero h1 em{color:var(--gold);font-style:normal}.hero p{color:#c2bdb3;line-height:2;max-width:470px;font-size:14px;margin:0 0 32px}.btn{border:1px solid var(--gold);background:var(--gold);color:#171510;padding:13px 28px;font-weight:700;letter-spacing:.4px;transition:.25s}.btn:hover{background:transparent;color:var(--gold);transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--gold)}.btn.outline:hover{background:var(--gold);color:#171510}.hero-links{display:flex;gap:12px;flex-wrap:wrap}.hero-visual{position:relative;min-height:560px;display:grid;place-items:center}.hero-visual:before{content:"";position:absolute;width:min(78%,500px);aspect-ratio:1;border:1px solid rgba(201,169,110,.22);border-radius:50%;box-shadow:0 0 0 35px rgba(201,169,110,.025),0 0 0 75px rgba(201,169,110,.02)}.hero-visual img{width:min(83%,550px);height:520px;object-fit:cover;object-position:center;border-radius:48% 48% 4px 4px;filter:brightness(.83) contrast(1.08);mask-image:linear-gradient(to bottom,black 75%,transparent 100%);position:relative;z-index:1}.vertical-note{position:absolute;right:5%;bottom:85px;writing-mode:vertical-rl;color:var(--gold);letter-spacing:4px;font-size:10px}
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);max-width:1280px;margin:auto;padding:23px 5%;gap:20px}.trust div{text-align:center;color:#d5d0c7;font-size:12px}.trust strong{display:block;color:var(--gold);font-size:17px;margin-bottom:3px}
+section{max-width:1280px;margin:auto;padding:88px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px;gap:20px}.section-head h2{font:clamp(30px,4vw,44px) var(--serif);margin:9px 0 0;direction:ltr}.section-head p{color:var(--muted);font-size:13px;margin:0}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.cat{height:230px;position:relative;overflow:hidden;text-decoration:none;color:white;background:#24221e}.cat img{width:100%;height:100%;object-fit:cover;transition:.6s;filter:brightness(.66)}.cat:hover img{transform:scale(1.08);filter:brightness(.85)}.cat span{position:absolute;bottom:20px;right:20px;font:23px var(--serif);direction:ltr}.cat small{display:block;font:10px var(--sans);color:var(--gold2);letter-spacing:2px;margin-top:5px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.product{background:var(--panel);border:1px solid rgba(255,255,255,.055);transition:.25s;position:relative}.product:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 18px 45px #0005}.product-img{height:260px;background:#24221e;position:relative;overflow:hidden}.product-img img{width:100%;height:100%;object-fit:cover;transition:.5s}.product:hover .product-img img{transform:scale(1.06)}.tag{position:absolute;top:14px;right:14px;background:var(--gold);color:#161511;padding:5px 10px;font-size:10px;font-weight:700}.heart{position:absolute;top:12px;left:12px;width:34px;height:34px;border:1px solid #ffffff55;border-radius:50%;background:#1119;color:white;font-size:17px}.heart.active{color:#e9a4a4;border-color:#e9a4a4}.product-info{padding:17px}.product-type{font-size:10px;color:var(--gold);letter-spacing:2px;direction:ltr;text-align:right}.product h3{font:20px var(--serif);font-weight:500;margin:8px 0}.product-desc{font-size:11px;color:var(--muted);margin-bottom:14px}.product-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:13px}.price{color:var(--gold2);font-weight:700;font-size:14px}.add{border:1px solid var(--line);background:transparent;color:var(--gold);padding:7px 12px;font-size:11px}.add:hover{background:var(--gold);color:#111}
+.collection{max-width:none;background:#1a1916;padding:0}.collection-inner{max-width:1280px;margin:auto;display:grid;grid-template-columns:1fr 1fr;min-height:410px}.collection-image img{width:100%;height:100%;min-height:410px;object-fit:cover;filter:brightness(.75)}.collection-copy{padding:65px 10%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.collection-copy h2{font:clamp(34px,4vw,50px) var(--serif);direction:ltr;margin:18px 0}.collection-copy p{color:var(--muted);line-height:2;font-size:13px;max-width:420px}
+.catalog-tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}.searchbox{flex:1;min-width:220px;display:flex;border:1px solid var(--line);background:var(--panel)}.searchbox input{background:transparent;border:0;outline:0;color:white;padding:12px 15px;width:100%}.catalog-tools select{background:var(--panel);border:1px solid var(--line);color:var(--cream);padding:10px 14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.about-grid img{width:100%;height:390px;object-fit:cover;filter:brightness(.8)}.about-grid h2{font:42px var(--serif);direction:ltr;margin:15px 0}.about-grid p{color:var(--muted);line-height:2.1;font-size:13px}.stats{display:flex;gap:30px;margin-top:25px}.stats strong{display:block;color:var(--gold);font:28px var(--serif)}.stats span{font-size:10px;color:var(--muted)}
+.newsletter{background:linear-gradient(110deg,#27231c,#171613);border:1px solid var(--line);padding:45px;text-align:center}.newsletter h2{font:34px var(--serif);direction:ltr;margin:0 0 8px}.newsletter p{color:var(--muted);font-size:12px}.newsletter form{display:flex;max-width:470px;margin:22px auto 0}.newsletter input{flex:1;min-width:0;background:#10100f;border:1px solid var(--line);padding:12px;color:white;outline:0}
+footer{border-top:1px solid var(--line);background:#0b0b0a;padding:55px 5% 20px}.footer-grid{max-width:1280px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}.footer-grid p,.footer-grid a{color:var(--muted);font-size:12px;line-height:2;text-decoration:none;display:block}.footer-grid a:hover{color:var(--gold)}.footer-grid h4{color:var(--gold);font-size:12px}.copyright{max-width:1280px;margin:35px auto 0;padding-top:18px;border-top:1px solid #ffffff12;color:#777;font-size:10px;display:flex;justify-content:space-between}
+.overlay{position:fixed;inset:0;background:#000b;z-index:50;opacity:0;visibility:hidden;transition:.25s}.overlay.show{opacity:1;visibility:visible}.drawer{position:fixed;top:0;left:0;height:100%;width:min(440px,94vw);background:#171714;z-index:51;transform:translateX(-105%);transition:.3s;padding:25px;overflow:auto;border-right:1px solid var(--line)}.drawer.show{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer-head h3{font:25px var(--serif);direction:ltr}.close{background:none;border:0;color:var(--cream);font-size:25px}.cart-item{display:grid;grid-template-columns:75px 1fr auto;gap:12px;padding:17px 0;border-bottom:1px solid var(--line);align-items:center}.cart-item img{width:75px;height:80px;object-fit:cover}.cart-item h4{margin:0;font:16px var(--serif)}.cart-item p{font-size:11px;color:var(--gold)}.qty{display:flex;align-items:center;gap:8px}.qty button{background:var(--panel2);color:white;border:0;width:24px;height:24px}.cart-total{display:flex;justify-content:space-between;margin:25px 0;color:var(--gold2);font-weight:700}.full{width:100%}
+.modal{position:fixed;z-index:60;inset:0;display:none;place-items:center;padding:18px;background:#000c}.modal.show{display:grid}.modal-card{width:min(760px,100%);background:#191916;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;max-height:90vh;overflow:auto}.modal-card img{width:100%;height:100%;min-height:360px;object-fit:cover}.modal-copy{padding:30px}.modal-copy h2{font:30px var(--serif)}.modal-copy p{color:var(--muted);font-size:13px;line-height:2}.field{width:100%;background:#10100f;border:1px solid var(--line);padding:12px;color:white;margin:7px 0 14px;outline:0}.toast{position:fixed;bottom:22px;right:50%;transform:translate(50%,20px);background:var(--gold);color:#15130f;padding:11px 20px;font-size:12px;z-index:90;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(50%,0)}
+.empty{text-align:center;color:var(--muted);padding:50px 10px}.mobile-menu{display:none}
+@media(max-width:850px){nav{display:none}.mobile-menu{display:inline-block}.hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:75px 8% 35px;align-items:center;text-align:center}.hero h1{text-align:center}.hero p{text-align:center}.hero-visual{min-height:360px}.hero-visual img{height:350px;width:75%}.vertical-note{display:none}.trust{grid-template-columns:repeat(2,1fr)}.categories,.products{grid-template-columns:repeat(2,1fr)}.cat{height:180px}.product-img{height:220px}.collection-inner,.about-grid{grid-template-columns:1fr}.collection-image img{min-height:270px;height:270px}.collection-copy{padding:45px 8%}.about-grid{gap:25px}.about-grid img{height:280px}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.nav{padding:13px 4%}.brandname{font-size:18px}.actions{gap:5px}.iconbtn{width:35px;height:35px}.hero h1{font-size:48px}.trust{padding:20px 3%}.categories,.products{gap:10px}.cat{height:145px}.cat span{font-size:18px;right:12px;bottom:13px}.product-img{height:175px}.product-info{padding:12px}.product h3{font-size:17px}.product-desc{font-size:10px}.section-head{align-items:flex-start;flex-direction:column}section{padding:65px 5%}.newsletter{padding:30px 15px}.footer-grid{gap:20px}.copyright{gap:10px;flex-direction:column}.modal-card{grid-template-columns:1fr}.modal-card img{height:220px;min-height:220px}.modal-copy{padding:22px}}
+
+/* NOIRÉ — CINEMATIC LUXURY */
+:root{
+  --bg:#090909;--panel:#141311;--panel2:#201d18;
+  --gold:#c9a96e;--gold2:#ead5a7;--cream:#f4efe5;
+}
+body{background:#090909}
+header{background:rgba(8,8,8,.94);border-bottom:1px solid rgba(201,169,110,.22)}
+.nav{padding-top:19px;padding-bottom:19px}
+.brandmark{width:43px;height:43px}
+.iconbtn{border-radius:50%;border-color:rgba(201,169,110,.35)}
+.hero{
+  max-width:none;
+  min-height:720px;
+  display:grid;
+  grid-template-columns:1fr;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#080808;
+}
+.hero:before{
+  content:"";
+  position:absolute;inset:0;z-index:-2;
+  background:
+    linear-gradient(90deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,.78) 36%,rgba(5,5,5,.18) 100%),
+    linear-gradient(0deg,rgba(5,5,5,.72),transparent 42%),
+    url("https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=2000&q=95") center 48%/cover no-repeat;
+  transform:scale(1.015);
+}
+.hero:after{
+  content:"";
+  position:absolute;inset:18px;
+  border:1px solid rgba(201,169,110,.24);
+  pointer-events:none;z-index:-1;
+}
+.hero-copy{
+  grid-column:1;grid-row:1;
+  padding:110px 9% 125px;
+  align-items:flex-start;
+  justify-content:center;
+  text-align:right;
+  min-height:720px;
+  z-index:2;
+}
+.hero-copy .eyebrow{
+  display:block;
+  color:var(--gold2);
+  letter-spacing:5px;
+  font-size:11px;
+}
+.hero h1{
+  display:block;
+  font-size:clamp(58px,8vw,112px);
+  line-height:1.02;
+  letter-spacing:2px;
+  margin:28px 0 20px;
+  text-shadow:0 5px 35px #000;
+}
+.hero h1 em{color:var(--gold2)}
+.hero p{
+  display:block;
+  max-width:490px;
+  color:#e0d9cc;
+  font-size:15px;
+  line-height:2.1;
+  text-shadow:0 2px 15px #000;
+}
+.hero-links{gap:14px}
+.hero-links .btn{
+  min-height:50px;
+  padding:14px 27px;
+  letter-spacing:.5px;
+}
+.hero-links .btn:first-child{display:inline-block}
+.hero-links .btn.outline{background:rgba(8,8,8,.3);color:var(--gold2)}
+.hero-visual{
+  position:absolute;
+  inset:0;
+  min-height:0;
+  pointer-events:none;
+  z-index:0;
+}
+.hero-visual:before,.hero-visual img,.vertical-note{display:none}
+.trust{
+  max-width:none;
+  background:#0d0c0a;
+  border-top:1px solid rgba(201,169,110,.28);
+  border-bottom:1px solid rgba(201,169,110,.18);
+  padding:27px 7%;
+}
+.trust strong{font:30px var(--serif);color:var(--gold2)}
+section{padding-top:95px;padding-bottom:95px}
+.section-head h2{letter-spacing:.4px}
+.product{background:linear-gradient(155deg,#191815,#10100f);border-color:rgba(201,169,110,.12)}
+.product-img{background:#211e19}
+.collection{background:linear-gradient(110deg,#1b1812,#0c0c0b)}
+.newsletter{background:linear-gradient(120deg,#211c13,#0b0b0a);border-color:rgba(201,169,110,.32)}
+footer{background:#070707}
+@media(max-width:850px){
+  .hero{min-height:690px;display:block}
+  .hero:before{
+    background:
+      linear-gradient(0deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.72) 36%,rgba(5,5,5,.16) 100%),
+      linear-gradient(90deg,rgba(5,5,5,.35),rgba(5,5,5,.08)),
+      url("https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=95") 58% center/cover no-repeat;
+  }
+  .hero-copy{
+    min-height:690px;
+    padding:85px 8% 75px;
+    align-items:flex-start;
+    justify-content:flex-end;
+    text-align:right;
+  }
+  .hero h1{
+    font-size:clamp(53px,11vw,78px);
+    text-align:right;
+    margin:20px 0 15px;
+  }
+  .hero p{text-align:right;font-size:13px;max-width:440px}
+  .hero-links{justify-content:flex-start}
+  .hero-links .btn{min-width:0}
+  .hero-visual{display:none}
+  .trust{grid-template-columns:repeat(2,1fr);padding:25px 5%}
+}
+@media(max-width:480px){
+  .nav{padding:14px 4%}
+  .brandname{font-size:18px}
+  .iconbtn{width:36px;height:36px}
+  .hero{min-height:650px}
+  .hero:before{
+    background:
+      linear-gradient(0deg,rgba(5,5,5,.98) 0%,rgba(5,5,5,.76) 40%,rgba(5,5,5,.15) 100%),
+      url("https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1000&q=95") 57% center/cover no-repeat;
+  }
+  .hero:after{inset:10px}
+  .hero-copy{min-height:650px;padding:65px 8% 65px}
+  .hero h1{font-size:51px;line-height:1.08}
+  .hero p{font-size:12px;line-height:2}
+  .hero-links{width:100%;gap:9px}
+  .hero-links .btn{padding:12px 15px;font-size:11px;flex:1;text-align:center}
+  .trust{padding:22px 4%;gap:18px 10px}
+  .trust div{font-size:12px}
+  .trust strong{font-size:24px}
+}
+
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="nav">
+<a class="brand" href="#home"><div class="brandmark"><span>N</span></div><div class="brandname">NOIRÉ<small>MAISON HORLOGÈRE</small></div></a>
+<nav><a href="#home">الرئيسية</a><a href="#collections">المجموعات</a><a href="#shop">الساعات</a><a href="#story">قصتنا</a><a href="#contact">اتصل بنا</a></nav>
+<div class="actions"><button class="iconbtn" aria-label="بحث" onclick="document.getElementById('shop').scrollIntoView()">⌕</button><button class="iconbtn" aria-label="المفضلة" onclick="showToast('قائمة المفضلة')">♡</button><button class="iconbtn" aria-label="السلة" onclick="openCart()">♧<span class="badge" id="cartCount">0</span></button><button class="iconbtn mobile-menu" onclick="document.getElementById('shop').scrollIntoView()">☰</button></div>
+</div></header>
+<main>
+<div class="hero" id="home">
+<div class="hero-copy"><div class="eyebrow">فنّ قياس الزمن • منذ 1998</div><h1>TIMELESS<br><em>ELEGANCE.</em></h1><p>ليست مجرد ساعة… إنها توقيعك الخاص. اكتشف تشكيلة مختارة بعناية تجمع بين الحرفية الرفيعة، التفاصيل الدقيقة والأناقة التي لا يحدّها زمن.</p><div class="hero-links"><a class="btn" href="#shop" style="text-decoration:none">اكتشف المجموعة</a><a class="btn outline" href="#story" style="text-decoration:none">اكتشف عالم NOIRÉ</a></div></div>
+<div class="hero-visual"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1000&q=90" alt="ساعة فاخرة بتصميم كلاسيكي"><div class="vertical-note">CRAFTED FOR THE MOMENT</div></div>
+</div>
+<div class="trust"><div><strong>01</strong>اختيار منتقى بعناية</div><div><strong>02</strong>تغليف فاخر لكل طلب</div><div><strong>03</strong>توصيل إلى 58 ولاية</div><div><strong>04</strong>مرافقة وخدمة عملاء</div></div>
+<section id="collections"><div class="section-head"><div><div class="eyebrow">CURATED SELECTION</div><h2>تسوّق حسب الأسلوب</h2></div><p>تفاصيل صغيرة… حضور لا يُنسى.</p></div>
+<div class="categories">
+<a class="cat" href="#shop" onclick="setCategory('رجالية')"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=85" alt="ساعات رجالية"><span>MEN'S<small>الساعات الرجالية</small></span></a>
+<a class="cat" href="#shop" onclick="setCategory('نسائية')"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=700&q=85" alt="ساعات نسائية"><span>WOMEN'S<small>الساعات النسائية</small></span></a>
+<a class="cat" href="#shop" onclick="setCategory('كلاسيكية')"><img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=85" alt="ساعات كلاسيكية"><span>CLASSIC<small>أناقة كلاسيكية</small></span></a>
+<a class="cat" href="#shop" onclick="setCategory('رياضية')"><img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=700&q=85" alt="ساعات رياضية"><span>SPORT<small>روح رياضية</small></span></a>
+</div></section>
+<section id="shop"><div class="section-head"><div><div class="eyebrow">THE NOIRÉ COLLECTION</div><h2>اختياراتنا المميزة</h2></div><p>اكتشف القطعة التي تشبهك.</p></div>
+<div class="catalog-tools"><div class="searchbox"><input id="search" placeholder="ابحث عن ساعة أو موديل..." oninput="renderProducts()"><span style="padding:10px;color:var(--gold)">⌕</span></div><select id="categoryFilter" onchange="renderProducts()"><option value="">كل الفئات</option><option>رجالية</option><option>نسائية</option><option>كلاسيكية</option><option>رياضية</option></select><select id="sortFilter" onchange="renderProducts()"><option value="featured">ترتيب مميز</option><option value="low">السعر: الأقل أولاً</option><option value="high">السعر: الأعلى أولاً</option></select></div>
+<div class="products" id="productGrid"></div>
+</section>
+<div class="collection"><div class="collection-inner"><div class="collection-image"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1000&q=90" alt="ساعة أنيقة"></div><div class="collection-copy"><div class="eyebrow">THE ART OF GIFTING</div><h2>A GIFT THAT<br>LASTS FOREVER.</h2><p>بعض اللحظات تستحق أكثر من هدية عادية. اختر ساعة تعبّر عن التقدير، وقدّمها في علبة NOIRÉ المصممة لتجعل لحظة الإهداء استثنائية.</p><a class="btn" href="#shop" style="text-decoration:none">اختر هديتك</a></div></div></div>
+<section id="story"><div class="about-grid"><img src="https://images.unsplash.com/photo-1509048191080-d2f9d4d6f3a5?auto=format&fit=crop&w=1000&q=85" alt="تفاصيل صناعة الساعات"><div><div class="eyebrow">OUR PHILOSOPHY</div><h2>BEYOND TIME.</h2><p>في NOIRÉ نؤمن أن الساعة أكثر من أداة لمعرفة الوقت؛ إنها تفصيل يرافق قصتك ويعكس ذوقك. لذلك نختار مجموعاتنا بعناية، من التصميم إلى جودة التشطيب، لنمنحك تجربة شراء راقية من أول زيارة حتى وصول طلبك.</p><p>أناقة هادئة، تفاصيل مدروسة، وخدمة تليق باختيارك.</p><div class="stats"><div><strong>58</strong><span>ولاية جزائرية</span></div><div><strong>100%</strong><span>عناية بالتفاصيل</span></div><div><strong>24/7</strong><span>استقبال الطلبات</span></div></div></div></div></section>
+<section><div class="newsletter"><div class="eyebrow">THE NOIRÉ LETTER</div><h2>Stay in the Moment.</h2><p>اشترك ليصلك جديد المجموعات والعروض الخاصة.</p><form onsubmit="event.preventDefault();showToast('شكراً لاشتراكك في NOIRÉ');this.reset()"><input type="email" required placeholder="بريدك الإلكتروني"><button class="btn">اشتراك</button></form></div></section>
+</main>
+<footer id="contact"><div class="footer-grid"><div><a class="brand" href="#home"><div class="brandmark"><span>N</span></div><div class="brandname">NOIRÉ<small>MAISON HORLOGÈRE</small></div></a><p>حيث تلتقي دقة الوقت بجمال التصميم. اكتشف عالم الساعات المختارة بعناية.</p></div><div><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#shop">كل الساعات</a><a href="#story">من نحن</a></div><div><h4>خدمة العملاء</h4><a href="#contact">اتصل بنا</a><a href="#contact">الشحن والتوصيل</a><a href="#contact">سياسة الاستبدال</a></div><div><h4>تواصل معنا</h4><p>الجزائر • التوصيل إلى 58 ولاية</p><a href="mailto:contact@noire.dz">contact@noire.dz</a><a href="tel:+213000000000">+213 000 00 00 00</a></div></div><div class="copyright"><span>© 2026 NOIRÉ — MAISON HORLOGÈRE. جميع الحقوق محفوظة.</span><span>CRAFTED WITH ELEGANCE</span></div></footer>
+<div class="overlay" id="overlay" onclick="closeCart()"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h3>YOUR SELECTION</h3><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="cart-total"><span>المجموع</span><span id="cartTotal">0 دج</span></div><button class="btn full" onclick="checkout()">إتمام الطلب</button><p style="font-size:10px;color:var(--muted);text-align:center">الدفع عند الاستلام • تأكيد الطلب هاتفياً</p></aside>
+<div class="modal" id="productModal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><img id="modalImg" src="" alt=""><div class="modal-copy"><button class="close" style="float:left" onclick="closeModal()">×</button><div class="eyebrow" id="modalType"></div><h2 id="modalName"></h2><div class="price" id="modalPrice"></div><p id="modalDesc"></p><label style="font-size:11px;color:var(--muted)">الكمية</label><input class="field" id="modalQty" type="number" min="1" max="10" value="1"><button class="btn full" id="modalAdd">أضف إلى السلة</button></div></div></div>
+<div class="modal" id="checkoutModal" onclick="if(event.target===this)closeCheckout()"><div class="modal-card" style="display:block;max-width:520px;padding:28px"><button class="close" style="float:left" onclick="closeCheckout()">×</button><div class="eyebrow">SECURE YOUR ORDER</div><h2 style="font:30px var(--serif)">إتمام الطلب</h2><p style="font-size:12px;color:var(--muted)">املأ معلوماتك وسنتصل بك لتأكيد الطلب.</p><form id="orderForm" onsubmit="submitOrder(event)"><label>الاسم الكامل</label><input class="field" required name="name" placeholder="اسمك الكامل"><label>رقم الهاتف</label><input class="field" required name="phone" type="tel" placeholder="05 / 06 / 07"><label>الولاية</label><select class="field" required name="wilaya"><option value="">اختر الولاية</option><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>البليدة</option><option>سطيف</option><option>تيزي وزو</option><option>ولاية أخرى</option></select><label>العنوان بالتفصيل</label><textarea class="field" required name="address" rows="2" placeholder="البلدية، الحي، الشارع..."></textarea><button class="btn full">تأكيد الطلب</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+{id:1,name:'AUREL — Gold Edition',cat:'رجالية',type:'AUTOMATIC • GOLD',price:28500,old:32000,tag:'الأكثر مبيعاً',img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=85',desc:'تصميم راقٍ بلمسات ذهبية وميناء أنيق. اختيار مثالي لمن يقدّر الحضور الهادئ والتفاصيل الكلاسيكية.'},
+{id:2,name:'ÉCLAT — Rose Gold',cat:'نسائية',type:'ELEGANCE • ROSE GOLD',price:19800,tag:'جديد',img:'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=85',desc:'ساعة أنثوية بتفاصيل ناعمة ولمسة روز غولد تمنح إطلالتك أناقة متوازنة.'},
+{id:3,name:'HERITAGE — Classic',cat:'كلاسيكية',type:'CLASSIC • LEATHER',price:24500,tag:'اختيار المحرر',img:'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=85',desc:'روح كلاسيكية لا تتأثر بالموضة، مع سوار جلدي ومظهر يناسب المناسبات والعمل.'},
+{id:4,name:'CHRONO — Sport Black',cat:'رياضية',type:'SPORT • CHRONOGRAPH',price:32000,tag:'إصدار مميز',img:'https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=800&q=85',desc:'طابع رياضي قوي وخطوط واضحة، مصممة لترافق إيقاع يومك.'},
+{id:5,name:'LUNA — Silver',cat:'نسائية',type:'MINIMAL • SILVER',price:17500,img:'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=85',desc:'بساطة فضية راقية، قطعة خفيفة تضيف لمسة أناقة لكل يوم.'},
+{id:6,name:'NOIR — Midnight',cat:'رجالية',type:'URBAN • BLACK',price:22000,img:'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=800&q=85',desc:'تصميم أسود جريء وأنيق لعشاق التفاصيل العصرية.'},
+{id:7,name:'PRESTIGE — Steel',cat:'كلاسيكية',type:'PREMIUM • STEEL',price:36500,tag:'Premium',img:'https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=800&q=85',desc:'حضور فاخر بهيكل معدني وتشطيب أنيق يناسب الإطلالات الرسمية.'},
+{id:8,name:'ACTIVE — Titanium',cat:'رياضية',type:'ACTIVE • MODERN',price:26000,img:'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=85',desc:'روح عصرية وعملية بتصميم مريح للاستخدام اليومي.'}
+];
+let cart=JSON.parse(localStorage.getItem('noire_cart')||'[]'),current=null;
+const money=n=>new Intl.NumberFormat('fr-DZ').format(n)+' دج';
+function renderProducts(){let q=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('categoryFilter').value,sort=document.getElementById('sortFilter').value;let list=products.filter(p=>(p.name.toLowerCase().includes(q)||p.type.toLowerCase().includes(q))&&(!cat||p.cat===cat));if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);document.getElementById('productGrid').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="heart" onclick="toggleHeart(this)" aria-label="أضف للمفضلة">♡</button></div><div class="product-info"><div class="product-type">${p.type}</div><h3>${p.name}</h3><div class="product-desc">${p.cat} • تشكيلة NOIRÉ</div><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">أضف للسلة +</button></div><button class="add" style="width:100%;margin-top:10px" onclick="openProduct(${p.id})">التفاصيل</button></div></article>`).join(''):'<div class="empty">لا توجد منتجات مطابقة لبحثك.</div>'}
+function setCategory(c){document.getElementById('categoryFilter').value=c;renderProducts()}
+function toggleHeart(b){b.classList.toggle('active');b.textContent=b.classList.contains('active')?'♥':'♡';showToast(b.classList.contains('active')?'أضيفت إلى المفضلة':'أزيلت من المفضلة')}
+function saveCart(){localStorage.setItem('noire_cart',JSON.stringify(cart));document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0)}
+function addToCart(id,qty=1){let p=products.find(x=>x.id===id),item=cart.find(x=>x.id===id);if(item)item.qty+=qty;else cart.push({id,qty});saveCart();showToast('تمت إضافة الساعة إلى حقيبتك');}
+function openCart(){document.getElementById('overlay').classList.add('show');document.getElementById('drawer').classList.add('show');renderCart()}
+function closeCart(){document.getElementById('overlay').classList.remove('show');document.getElementById('drawer').classList.remove('show')}
+function renderCart(){let el=document.getElementById('cartItems');if(!cart.length)el.innerHTML='<div class="empty">حقيبتك فارغة حالياً.<br>اكتشف مجموعتنا واختر ساعتك.</div>';else el.innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cart-item"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><p>${money(p.price)}</p><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div></div><button class="close" onclick="removeItem(${p.id})">×</button></div>`}).join('');document.getElementById('cartTotal').textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0))}
+function changeQty(id,d){let x=cart.find(x=>x.id===id);x.qty+=d;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);saveCart();renderCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);saveCart();renderCart()}
+function openProduct(id){current=products.find(p=>p.id===id);document.getElementById('modalImg').src=current.img;document.getElementById('modalType').textContent=current.type;document.getElementById('modalName').textContent=current.name;document.getElementById('modalPrice').textContent=money(current.price);document.getElementById('modalDesc').textContent=current.desc;document.getElementById('modalQty').value=1;document.getElementById('modalAdd').onclick=()=>{addToCart(current.id,Math.max(1,Math.min(10,+document.getElementById('modalQty').value||1)));closeModal()};document.getElementById('productModal').classList.add('show')}
+function closeModal(){document.getElementById('productModal').classList.remove('show')}
+function checkout(){if(!cart.length){showToast('أضف منتجاً إلى السلة أولاً');return}closeCart();document.getElementById('checkoutModal').classList.add('show')}
+function closeCheckout(){document.getElementById('checkoutModal').classList.remove('show')}
+function submitOrder(e){e.preventDefault();let f=new FormData(e.target),order={name:f.get('name'),phone:f.get('phone'),wilaya:f.get('wilaya'),address:f.get('address'),items:cart.map(x=>({name:products.find(p=>p.id===x.id).name,qty:x.qty})),total:cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0)};let orders=JSON.parse(localStorage.getItem('noire_orders')||'[]');orders.push({...order,date:new Date().toISOString()});localStorage.setItem('noire_orders',JSON.stringify(orders));cart=[];saveCart();e.target.reset();closeCheckout();showToast('تم تسجيل طلبك على هذا الجهاز — هذه نسخة تجريبية');}
+let toastTimer;function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+renderProducts();saveCart();
+</script>
+</body></html>
